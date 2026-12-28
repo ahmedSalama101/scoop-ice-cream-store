@@ -1,0 +1,918 @@
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;meta name="description" content="SCOOP is a small-batch artisanal ice cream shop. Explore the flavor board, read our story, and visit the shop. Demo storefront with nonfunctional checkout."&gt;
+&lt;meta name="theme-color" content="#ff5d8f"&gt;
+&lt;title&gt;SCOOP | Small-Batch Artisanal Ice Cream&lt;/title&gt;
+&lt;style&gt;
+  /* ==========================================================
+     SCOOP Ice Cream Co. - design system
+     ========================================================== */
+  :root{
+    --cream:#fff8f1;
+    --cream2:#fdeee2;
+    --ink:#2a1c2e;
+    --inksoft:#5c4a61;
+    --pink:#ff5d8f;
+    --pinkdark:#e33d73;
+    --berry:#7b3ff2;
+    --mint:#2fd6b5;
+    --mango:#ffb020;
+    --line:rgba(42,28,46,.12);
+    --radius:20px;
+    --radiussm:14px;
+    --shadowsm:0 2px 10px rgba(42,28,46,.06);
+    --shadowmd:0 14px 40px rgba(42,28,46,.12);
+    --shadowlg:0 30px 80px rgba(42,28,46,.20);
+    --maxw:1180px;
+    --focus:#7b3ff2;
+    --font:"Trebuchet MS","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:var(--font);
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body.noscroll{overflow:hidden}
+  svg{max-width:100%}
+  a{color:var(--pinkdark)}
+  h1,h2,h3,h4{line-height:1.15;margin:0 0 .5em;letter-spacing:-.02em}
+  h1{font-size:clamp(2.2rem,6vw,4rem)}
+  h2{font-size:clamp(1.7rem,3.6vw,2.6rem)}
+  h3{font-size:1.15rem}
+  p{margin:0 0 1rem}
+  ul{margin:0;padding:0;list-style:none}
+  button{font:inherit;cursor:pointer}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+  .wrap{width:min(100% - 2rem,var(--maxw));margin-left:auto;margin-right:auto}
+  .skip{
+    position:absolute;left:-9999px;top:0;z-index:200;
+    background:var(--ink);color:#fff;padding:.8rem 1.2rem;border-radius:0 0 12px 0;font-weight:700;text-decoration:none;
+  }
+  .skip:focus{left:0}
+  .sr Only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+  /* ---------- announcement bar ---------- */
+  .ticker{
+    background:linear-gradient(90deg,var(--berry),var(--pink) 55%,var(--mango));
+    color:#fff;text-align:center;font-size:.8rem;font-weight:700;letter-spacing:.06em;
+    text-transform:uppercase;padding:.55rem 1rem;
+  }
+
+  /* ---------- header and navigation ---------- */
+  header.site{
+    position:sticky;top:0;z-index:60;
+    background:rgba(255,248,241,.88);
+    backdrop-filter:saturate(160%) blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:1rem;justify-content:space-between;padding:.7rem 0;position:relative}
+  .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink);font-weight:800}
+  .brand .mark{
+    width:44px;height:44px;flex:none;border-radius:50%;
+    background:conic-gradient(from 210deg,var(--pink),var(--mango),var(--mint),var(--berry),var(--pink));
+    display:grid;place-items:center;box-shadow:var(--shadowsm);
+  }
+  .brand .wordmark{font-size:1.35rem;letter-spacing:.16em;text-transform:uppercase}
+  .brand .wordmark small{display:block;font-size:.55rem;letter-spacing:.28em;color:var(--inksoft);font-weight:700}
+  .navlinks{display:flex;align-items:center;gap:.35rem}
+  .navlinks a{
+    text-decoration:none;color:var(--ink);font-weight:700;font-size:.95rem;
+    padding:.55rem .85rem;border-radius:999px;transition:background .18s,color .18s;
+  }
+  .navlinks a:hover,.navlinks a:focus-visible{background:var(--cream2);color:var(--pinkdark)}
+  .navactions{display:flex;align-items:center;gap:.5rem}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+    border:0;border-radius:999px;padding:.8rem 1.4rem;font-weight:800;font-size:.95rem;
+    text-decoration:none;transition:transform .16s,box-shadow .16s,background .16s;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btnprimary{background:linear-gradient(120deg,var(--pink),var(--pinkdark));color:#fff;box-shadow:0 10px 24px rgba(227,61,115,.35)}
+  .btnprimary:hover{box-shadow:0 16px 34px rgba(227,61,115,.45);transform:translateY(-2px)}
+  .btnclear{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+  .btnclear:hover{background:var(--ink);color:#fff}
+  .btnsoft{background:var(--cream2);color:var(--ink)}
+  .btnsoft:hover{background:#ffe1cd}
+  .cartbtn{
+    position:relative;background:var(--ink);color:#fff;border:0;border-radius:999px;
+    padding:.7rem 1.15rem;font-weight:800;display:inline-flex;align-items:center;gap:.5rem;
+  }
+  .cartbtn:hover{background:#3d2a43}
+  .cartcount{
+    min-width:1.5rem;height:1.5rem;border-radius:999px;background:var(--mango);color:var(--ink);
+    display:grid;place-items:center;font-size:.78rem;font-weight:900;padding:0 .3rem;
+  }
+  .burger{display:none;background:var(--cream2);border:2px solid var(--line);border-radius:14px;width:48px;height:48px;padding:0}
+  .burger span{display:block;width:22px;height:2px;background:var(--ink);margin:4px auto;border-radius:2px;transition:transform .2s,opacity .2s}
+  .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;padding:clamp(2.5rem,7vw,5.5rem) 0 clamp(3rem,7vw,6rem)}
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:0;
+    background:
+      radial-gradient(60% 60% at 12% 18%,rgba(255,93,143,.28),transparent 62%),
+      radial-gradient(50% 50% at 88% 12%,rgba(255,176,32,.30),transparent 60%),
+      radial-gradient(55% 55% at 70% 88%,rgba(47,214,181,.28),transparent 62%),
+      radial-gradient(45% 45% at 30% 92%,rgba(123,63,242,.20),transparent 60%);
+  }
+  .herowrap{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);
+    padding:.4rem .9rem;border-radius:999px;font-size:.75rem;font-weight:800;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--pinkdark);box-shadow:var(--shadowsm);margin-bottom:1rem;
+  }
+  .hero h1 span{
+    background:linear-gradient(100deg,var(--pink),var(--berry) 60%,var(--mint));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .lede{font-size:clamp(1rem,1.6vw,1.18rem);color:var(--inksoft);max-width:52ch}
+  .herocta{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.5rem 0 1.25rem}
+  .trust{display:flex;flex-wrap:wrap;gap:1.25rem;font-size:.85rem;font-weight:700;color:var(--inksoft)}
+  .trust b{color:var(--ink)}
+  .heroart{display:grid;place-items:center;position:relative}
+  .heroart .blob{
+    position:absolute;width:min(100%,430px);aspect-ratio:1;border-radius:50%;
+    background:linear-gradient(140deg,#ffd9e6,#ffe9c9 45%,#d8fff5);
+    box-shadow:var(--shadowmd);
+  }
+  .heroart svg{position:relative;width:min(100%,380px);filter:drop-shadow(0 24px 40px rgba(42,28,46,.22))}
+
+  /* ---------- generic sections ---------- */
+  section{padding:clamp(2.75rem,6vw,4.5rem) 0}
+  .sectionhead{max-width:60ch;margin-bottom:2rem}
+  .kicker{font-size:.75rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--berry);display:block;margin-bottom:.5rem}
+
+  /* ---------- product cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:1.4rem}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadowsm);
+    transition:transform .2s,box-shadow .2s;
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadowmd)}
+  .art{position:relative;height:180px;display:grid;place-items:center;overflow:hidden}
+  .art::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.55),transparent 55%);
+  }
+  .art svg{position:relative;z-index:1;width:112px;height:auto;filter:drop-shadow(0 10px 16px rgba(42,28,46,.18))}
+  .artvanilla{background:linear-gradient(150deg,#fff3cf,#ffe08a 60%,#ffd166)}
+  .artchoco{background:linear-gradient(150deg,#c79a76,#8a5a3b 55%,#5b3620)}
+  .artberry{background:linear-gradient(150deg,#ffd3e2,#ff7aa8 55%,#f2477e)}
+  .artmint{background:linear-gradient(150deg,#d8fff2,#7defd1 55%,#25c6a5)}
+  .artcaramel{background:linear-gradient(150deg,#ffe6bf,#f7b955 55%,#dd8f22)}
+  .artpistachio{background:linear-gradient(150deg,#eaffd6,#b7e88a 55%,#7cc45a)}
+  .artmango{background:linear-gradient(150deg,#fff0c2,#ffc25c 55%,#ff9b21)}
+  .artblue{background:linear-gradient(150deg,#dce9ff,#9bbcff 55%,#5f86f5)}
+  .badge{
+    position:absolute;z-index:2;top:.75rem;left:.75rem;background:rgba(255,255,255,.94);
+    color:var(--ink);font-size:.68rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;
+    padding:.3rem .6rem;border-radius:999px;box-shadow:var(--shadowsm);
+  }
+  .cardbody{padding:1.1rem 1.15rem 1.25rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+  .cardbody h3{margin:0}
+  .cardbody p{margin:0;font-size:.9rem;color:var(--inksoft);flex:1}
+  .meta{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-top:.25rem}
+  .price{font-size:1.22rem;font-weight:900;letter-spacing:-.02em}
+  .price small{font-size:.68rem;font-weight:700;color:var(--inksoft);display:block;letter-spacing:.04em}
+  .tags{display:flex;flex-wrap:wrap;gap:.35rem}
+  .tag{font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--cream2);color:var(--inksoft);padding:.25rem .55rem;border-radius:999px}
+  .add{width:100%;margin-top:.35rem}
+
+  /* ---------- story ---------- */
+  .story{background:linear-gradient(180deg,#fff,#fff8f1)}
+  .storygrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+  .storypanel{
+    border-radius:var(--radius);padding:clamp(1.5rem,3vw,2.25rem);
+    background:linear-gradient(140deg,var(--ink),#4a2f52 60%,#6b3350);color:#fff;box-shadow:var(--shadowmd);
+  }
+  .storypanel p{color:rgba(255,255,255,.86)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem}
+  .stat{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:var(--radiussm);padding:1rem;text-align:center}
+  .stat b{display:block;font-size:1.6rem;line-height:1.1}
+  .stat span{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+  .storyart{background:linear-gradient(150deg,#ffe3ee,#fff0d4 50%,#dffaf2);border-radius:var(--radius);padding:1.5rem;display:grid;place-items:center;box-shadow:var(--shadowsm)}
+  .storyart svg{width:min(100%,340px)}
+
+  /* ---------- visit and contact ---------- */
+  .visitgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:1.5rem}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1.25rem,3vw,2rem);box-shadow:var(--shadowsm)}
+  .infolist li{display:flex;gap:.85rem;padding:.85rem 0;border-bottom:1px dashed var(--line)}
+  .infolist li:last-child{border-bottom:0}
+  .infolist .ico{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--cream2)}
+  .infolist b{display:block;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--inksoft)}
+  .hours{display:flex;justify-content:space-between;gap:1rem;font-size:.92rem;padding:.35rem 0}
+  .hours.today{font-weight:900;color:var(--pinkdark)}
+  form label{display:block;font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--inksoft);margin-bottom:.3rem}
+  form input,form textarea,form select{
+    width:100%;padding:.75rem .9rem;border-radius:12px;border:1px solid var(--line);
+    background:var(--cream);font:inherit;color:var(--ink);margin-bottom:.9rem;
+  }
+  form input:focus,form textarea:focus,form select:focus{border-color:var(--pink);background:#fff}
+  .formnote{font-size:.8rem;color:var(--inksoft);background:var(--cream2);border-radius:12px;padding:.7rem .85rem}
+  .map{border-radius:var(--radiussm);overflow:hidden;border:1px solid var(--line);background:linear-gradient(150deg,#e8f6ff,#dff5ec)}
+  .map svg{display:block;width:100%;height:auto}
+
+  /* ---------- footer ---------- */
+  footer.site{background:var(--ink);color:#fff;padding:3rem 0 1.5rem;margin-top:1rem}
+  .footgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+  footer.site a{color:rgba(255,255,255,.82);text-decoration:none}
+  footer.site a:hover{color:#fff;text-decoration:underline}
+  footer.site h4{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mango);margin-bottom:.75rem}
+  footer.site li{margin-bottom:.45rem;font-size:.92rem}
+  .footbottom{border-top:1px solid rgba(255,255,255,.16);margin-top:2rem;padding-top:1.25rem;display:flex;flex-wrap:wrap;gap:.75rem;justify-content:space-between;font-size:.82rem;color:rgba(255,255,255,.7)}
+  .demoflag{background:rgba(255,176,32,.16);border:1px solid rgba(255,176,32,.5);color:#ffd98a;border-radius:999px;padding:.35rem .8rem;font-weight:800}
+
+  /* ---------- cart drawer ---------- */
+  .scrim{
+    position:fixed;inset:0;background:rgba(24,14,28,.55);backdrop-filter:blur(3px);
+    opacity:0;pointer-events:none;transition:opacity .25s;z-index:90;
+  }
+  .scrim.open{opacity:1;pointer-events:auto}
+  .drawer{
+    position:fixed;top:0;right:0;height:100%;width:min(420px,100%);z-index:100;
+    background:var(--cream);display:flex;flex-direction:column;box-shadow:var(--shadowlg);
+    transform:translateX(102%);transition:transform .3s cubic-bezier(.22,1,.36,1);
+  }
+  .drawer.open{transform:translateX(0)}
+  .drawerhead{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.15rem 1.25rem;border-bottom:1px solid var(--line);background:#fff}
+  .drawerhead h2{font-size:1.2rem;margin:0}
+  .iconbtn{background:var(--cream2);border:1px solid var(--line);border-radius:12px;width:40px;height:40px;display:grid;place-items:center;font-size:1.05rem;font-weight:900;color:var(--ink)}
+  .iconbtn:hover{background:#ffe1cd}
+  .drawerbody{flex:1;overflow-y:auto;padding:1.1rem 1.25rem}
+  .empty{text-align:center;padding:2.5rem 1rem;color:var(--inksoft)}
+  .empty svg{width:120px;margin-bottom:1rem;opacity:.9}
+  .lineitem{display:grid;grid-template-columns:56px 1fr;gap:.85rem;background:#fff;border:1px solid var(--line);border-radius:var(--radiussm);padding:.8rem;margin-bottom:.75rem;box-shadow:var(--shadowsm)}
+  .thumb{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:.75rem;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+  .lineitem h3{font-size:.95rem;margin:0 0 .3rem}
+  .linerow{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+  .qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--cream)}
+  .qty button{background:transparent;border:0;width:32px;height:32px;font-weight:900;font-size:1rem;color:var(--ink);display:grid;place-items:center}
+  .qty button:hover{background:var(--cream2)}
+  .qty span{min-width:30px;text-align:center;font-weight:800;font-size:.9rem}
+  .lineprice{font-weight:900;font-size:.95rem}
+  .remove{background:transparent;border:0;color:var(--pinkdark);font-size:.78rem;font-weight:800;text-decoration:underline;padding:.2rem 0}
+  .drawerfoot{border-top:1px solid var(--line);background:#fff;padding:1.1rem 1.25rem 1.35rem}
+  .sumrow{display:flex;justify-content:space-between;font-size:.92rem;margin-bottom:.4rem;color:var(--inksoft)}
+  .sumrow.total{font-size:1.25rem;font-weight:900;color:var(--ink);border-top:1px dashed var(--line);padding-top:.6rem;margin-top:.5rem}
+  .drawerfoot .btn{width:100%;margin-top:.85rem}
+  .fineprint{font-size:.75rem;color:var(--inksoft);text-align:center;margin:.7rem 0 0}
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:1.5rem;transform:translate(-50%,180%);z-index:120;
+    background:var(--ink);color:#fff;padding:.8rem 1.2rem;border-radius:999px;font-weight:800;font-size:.9rem;
+    box-shadow:var(--shadowlg);transition:transform .3s cubic-bezier(.22,1,.36,1);max-width:calc(100% - 2rem);
+  }
+  .toast.show{transform:translate(-50%,0)}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:960px){
+    .herowrap{grid-template-columns:1fr}
+    .heroart{order:-1}
+    .heroart .blob{width:min(80%,320px)}
+    .heroart svg{width:min(70%,240px)}
+    .storygrid,.visitgrid,.footgrid{grid-template-columns:1fr}
+  }
+  @media (max-width:760px){
+    .burger{display:block}
+    .navlinks{
+      position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:.25rem;
+      background:var(--cream);border-bottom:1px solid var(--line);padding:.75rem 1rem 1.1rem;
+      box-shadow:var(--shadowmd);display:none;
+    }
+    .navlinks.open{display:flex}
+    .navlinks a{padding:.8rem 1rem;border-radius:12px;background:#fff;border:1px solid var(--line)}
+    .nav{flex-wrap:wrap}
+    .cartbtn .cartlabel{display:none}
+    .stats{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;a class="skip" href="#main"&gt;Skip to main content&lt;/a&gt;
+
+&lt;div class="ticker"&gt;Free delivery over $25 - New: Salted Caramel Core - Demo storefront, checkout is illustrative only&lt;/div&gt;
+
+&lt;header class="site"&gt;
+  &lt;div class="wrap nav"&gt;
+    &lt;a class="brand" href="#top" aria-label="SCOOP home"&gt;
+      &lt;span class="mark" aria-hidden="true"&gt;
+        &lt;svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"&gt;&lt;path d="M5 8a7 7 0 0 1 14 0z" fill="#fff"/&gt;&lt;path d="M6.5 9h11l-5.5 12z" fill="#fff" opacity=".85"/&gt;&lt;circle cx="12" cy="3.2" r="1.6" fill="#fff"/&gt;&lt;/svg&gt;
+      &lt;/span&gt;
+      &lt;span class="wordmark"&gt;Scoop&lt;small&gt;Ice Cream Co.&lt;/small&gt;&lt;/span&gt;
+    &lt;/a&gt;
+
+    &lt;button class="burger" id="burger" type="button" aria-label="Toggle navigation menu" aria-controls="navlinks" aria-expanded="false"&gt;
+      &lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;
+    &lt;/button&gt;
+
+    &lt;nav id="navlinks" class="navlinks" aria-label="Main navigation"&gt;
+      &lt;a href="#flavors"&gt;Flavors&lt;/a&gt;
+      &lt;a href="#story"&gt;Our Story&lt;/a&gt;
+      &lt;a href="#visit"&gt;Visit Us&lt;/a&gt;
+      &lt;a href="#contact"&gt;Contact&lt;/a&gt;
+    &lt;/nav&gt;
+
+    &lt;div class="navactions"&gt;
+      &lt;a class="btn btnsoft" href="#flavors"&gt;Order Pickup&lt;/a&gt;
+      &lt;button class="cartbtn" id="cartBtn" type="button" aria-controls="cartDrawer" aria-expanded="false"&gt;
+        &lt;span class="cartlabel"&gt;Cart&lt;/span&gt;
+        &lt;span class="cartcount" id="cartCount" aria-live="polite" aria-atomic="true"&gt;0&lt;/span&gt;
+        &lt;span class="sr Only" id="cartSrLabel"&gt;items in your cart&lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/header&gt;
+
+&lt;main id="main"&gt;
+&lt;span id="top"&gt;&lt;/span&gt;
+
+&lt;!-- ============ HERO ============ --&gt;
+&lt;section class="hero" aria-labelledby="heroTitle"&gt;
+  &lt;div class="wrap herowrap"&gt;
+    &lt;div&gt;
+      &lt;span class="eyebrow"&gt;Star rated 4.9 - Small batch - Churned daily&lt;/span&gt;
+      &lt;h1 id="heroTitle"&gt;Life is short.&lt;br&gt;&lt;span&gt;Eat the ice cream.&lt;/span&gt;&lt;/h1&gt;
+      &lt;p class="lede"&gt;SCOOP is a tiny neighborhood creamery in Little Harbor. We slow churn small batches every morning with real cream, local honey and fruit picked at peak ripeness - never more than eighteen ingredients in a tub.&lt;/p&gt;
+      &lt;div class="herocta"&gt;
+        &lt;a class="btn btnprimary" href="#flavors"&gt;Explore flavors&lt;/a&gt;
+        &lt;a class="btn btnclear" href="#story"&gt;Read our story&lt;/a&gt;
+      &lt;/div&gt;
+      &lt;p class="trust"&gt;
+        &lt;span&gt;&lt;b&gt;4.9/5&lt;/b&gt; from 2,140 scoopers&lt;/span&gt;
+        &lt;span&gt;&lt;b&gt;18&lt;/b&gt; flavors on tap&lt;/span&gt;
+        &lt;span&gt;&lt;b&gt;100%&lt;/b&gt; real dairy and fruit&lt;/span&gt;
+      &lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="heroart"&gt;
+      &lt;span class="blob" aria-hidden="true"&gt;&lt;/span&gt;
+      &lt;svg viewBox="0 0 220 300" role="img" aria-label="Illustration of a triple scoop ice cream cone with a cherry on top"&gt;
+        &lt;path d="M60 150h100l-50 145z" fill="#d99a4e"/&gt;
+        &lt;path d="M60 150h100l-8 23H68z" fill="#c9873c"/&gt;
+        &lt;g stroke="#a9692c" stroke-width="4" opacity=".75"&gt;
+          &lt;path d="M74 178h72M84 206h52M94 234h32M104 262h12"/&gt;
+          &lt;path d="M78 156l30 130M142 156l-30 130M110 152v140"/&gt;
+        &lt;/g&gt;
+        &lt;circle cx="110" cy="72" r="46" fill="#ff8fb3"/&gt;
+        &lt;circle cx="66" cy="120" r="34" fill="#ffe08a"/&gt;
+        &lt;circle cx="154" cy="120" r="34" fill="#9be8d3"/&gt;
+        &lt;path d="M20 148c0 12 10 18 20 18s20-6 20-18z" fill="#ffe08a"/&gt;
+        &lt;path d="M160 148c0 12 10 18 20 18s20-6 20-18z" fill="#9be8d3"/&gt;
+        &lt;path d="M64 104c-14 6-20 16-18 28 10 2 18-4 22-14z" fill="#ff8fb3" opacity=".9"/&gt;
+        &lt;circle cx="110" cy="24" r="13" fill="#e63b52"/&gt;
+        &lt;path d="M110 12c4-8 12-10 18-8" stroke="#3f7d33" stroke-width="4" fill="none" stroke-linecap="round"/&gt;
+        &lt;g fill="#fff" opacity=".55"&gt;
+          &lt;circle cx="94" cy="56" r="5"/&gt;&lt;circle cx="128" cy="86" r="4"/&gt;&lt;circle cx="58" cy="112" r="4"/&gt;&lt;circle cx="162" cy="112" r="4"/&gt;
+        &lt;/g&gt;
+      &lt;/svg&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- ============ FLAVOR BOARD ============ --&gt;
+&lt;section id="flavors" aria-labelledby="flavorsTitle"&gt;
+  &lt;div class="wrap"&gt;
+    &lt;div class="sectionhead"&gt;
+      &lt;span class="kicker"&gt;The Flavor Board&lt;/span&gt;
+      &lt;h2 id="flavorsTitle"&gt;Today's signature scoops&lt;/h2&gt;
+      &lt;p class="lede"&gt;All prices are in US dollars per standard single scoop. Add any flavor to your cart and the drawer keeps a running subtotal.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="grid" id="productGrid"&gt;
+
+      &lt;article class="card" data-id="vanilla" data-name="Vanilla Bean Dream" data-price="4.50"&gt;
+        &lt;div class="art artvanilla"&gt;
+          &lt;span class="badge"&gt;Best seller&lt;/span&gt;
+          &lt;svg viewBox="0 0 120 170" aria-hidden="true" focusable="false"&gt;&lt;path d="M24 92h72l-36 74z" fill="#d99a4e"/&gt;&lt;g stroke="#a9692c" stroke-width="3" opacity=".7"&gt;&lt;path d="M34 110h52M44 130h32"/&gt;&lt;path d="M40 96l20 68M80 96l-20 68"/&gt;&lt;/g&gt;&lt;circle cx="60" cy="52" r="34" fill="#ffe9a8"/&gt;&lt;circle cx="34" cy="80" r="24" fill="#fff3cf"/&gt;&lt;circle cx="86" cy="80" r="24" fill="#ffe08a"/&gt;&lt;circle cx="60" cy="20" r="8" fill="#e63b52"/&gt;&lt;g fill="#7a5a2a" opacity=".7"&gt;&lt;circle cx="50" cy="44" r="2.5"/&gt;&lt;circle cx="70" cy="58" r="2.5"/&gt;&lt;circle cx="62" cy="72" r="2.5"/&gt;&lt;/g&gt;&lt;/svg&gt;
+        &lt;/div&gt;
+        &lt;div class="cardbody"&gt;
+          &lt;h3&gt;Vanilla Bean Dream&lt;/h3&gt;
+          &lt;p&gt;Madagascar pods steeped in our cream base for twelve hours, flecked with real vanilla seeds.&lt;/p&gt;
+          &lt;div class="tags"&gt;&lt;span class="tag"&gt;Classic&lt;/span&gt;&lt;span class="tag"&gt;Gluten free&lt;/span&gt;&lt;/div&gt;
+          &lt;div class="meta"&gt;&lt;span class="price"&gt;$4.50&lt;small&gt;USD - single scoop&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;
+          &lt;button class="btn btnprimary add" type="button" data-add="vanilla"&gt;Add to cart&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/article&gt;
+
+      &lt;article class="card" data-id="choco" data-name="Double Chocolate Fudge" data-price="5.00"&gt;
+        &lt;div class="art artchoco"&gt;
+          &lt;span class="badge"&gt;Deep and dark&lt;/span&gt;
+          &lt;svg viewBox="0 0 120 170" aria-hidden="true" focusable="false"&gt;&lt;path d="M24 92h72l-36 74z" fill="#d99a4e"/&gt;&lt;g stroke="#a9692c" stroke-width="3" opacity=".7"&gt;&lt;path d="M34 110h52M44 130h32"/&gt;&lt;path d="M40 96l20 68M80 96l-20 68"/&gt;&lt;/g&gt;&lt;circle cx="60" cy="52" r="34" fill="#5b3620"/&gt;&lt;circle cx="34" cy="80" r="24" fill="#8a5a3b"/&gt;&lt;circle cx="86" cy="80" r="24" fill="#6b3f2a"/&gt;&lt;path d="M40 96c8 10 32 10 40 0" stroke="#3d2113" stroke-width="6" fill="none" stroke-linecap="round"/&gt;&lt;g fill="#2b1509"&gt;&lt;rect x="52" y="30" width="10" height="10" rx="2" transform="rotate(18 57 35)"/&gt;&lt;rect x="70" y="52" width="9" height="9" rx="2" transform="rotate(-12 74 56)"/&gt;&lt;/g&gt;&lt;/svg&gt;
+        &lt;/div&gt;
+        &lt;div class="cardbody"&gt;
+          &lt;h3&gt;Double Chocolate Fudge&lt;/h3&gt;
+          &lt;p&gt;Seventy percent Ecuadorian dark chocolate plus cocoa nib crunch folded through a fudge ribbon.&lt;/p&gt;
+          &lt;div class="tags"&gt;&lt;span class="tag"&gt;Rich&lt;/span&gt;&lt;span class="tag"&gt;Vegetarian&lt;/span&gt;&lt;/div&gt;
+          &lt;div class="meta"&gt;&lt;span class="price"&gt;$5.00&lt;small&gt;USD - single scoop&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;
+          &lt;button class="btn btnprimary add" type="button" data-add="choco"&gt;Add to cart&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/article&gt;
+
+      &lt;article class="card" data-id="berry" data-name="Strawberry Swirl" data-price="4.75"&gt;
+        &lt;div class="art artberry"&gt;
+          &lt;span class="badge"&gt;Local fruit&lt;/span&gt;
+          &lt;svg viewBox="0 0 120 170" aria-hidden="true" focusable="false"&gt;&lt;path d="M24 92h72l-36 74z" fill="#d99a4e"/&gt;&lt;g stroke="#a9692c" stroke-width="3" opacity=".7"&gt;&lt;path d="M34 110h52M44 130h32"/&gt;&lt;path d="M40 96l20 68M80 96l-20 68"/&gt;&lt;/g&gt;&lt;circle cx="60" cy="52" r="34" fill="#ffd3e2"/&gt;&lt;circle cx="34" cy="80" r="24" fill="#ff7aa8"/&gt;&lt;circle cx="86" cy="80" r="24" fill="#ffb3cb"/&gt;&lt;path d="M46 78c14 16 14 34 0 46M74 74c-12 14-12 32 0 44" stroke="#f2477e" stroke-width="7" fill="none" stroke-linecap="round" opacity=".85"/&gt;&lt;circle cx="60" cy="18" r="9" fill="#e63b52"/&gt;&lt;path d="M60 8c4-6 10-8 15-6" stroke="#3f7d33" stroke-width="4" fill="none" stroke-linecap="round"/&gt;&lt;/svg&gt;
+        &lt;/div&gt;
+        &lt;div class="cardbody"&gt;
+          &lt;h3&gt;Strawberry Swirl&lt;/h3&gt;
+          &lt;p&gt;Harbor Farm strawberries roasted down into a jammy ribbon and swirled in cold.&lt;/p&gt;
+          &lt;div class="tags"&gt;&lt;span class="tag"&gt;Fruity&lt;/span&gt;&lt;span class="tag"&gt;Seasonal&lt;/span&gt;&lt;/div&gt;
+          &lt;div class="meta"&gt;&lt;span class="price"&gt;$4.75&lt;small&gt;USD - single scoop&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;
+          &lt;button class="btn btnprimary add" type="button" data-add="berry"&gt;Add to cart&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/article&gt;
+
+      &lt;article class="card" data-id="mint" data-name="Mint Chip Avalanche" data-price="4.95"&gt;
+        &lt;div class="art artmint"&gt;
+          &lt;span class="badge"&gt;Fan favorite&lt;/span&gt;
+          &lt;svg viewBox="0 0 120 170" aria-hidden="true" focusable="false"&gt;&lt;path d="M24 92h72l-36 74z" fill="#d99a4e"/&gt;&lt;g stroke="#a9692c" stroke-width="3" opacity=".7"&gt;&lt;path d="M34 110h52M44 130h32"/&gt;&lt;path d="M40 96l20 68M80 96l-20 68"/&gt;&lt;/g&gt;&lt;circle cx="60" cy="52" r="34" fill="#9be8d3"/&gt;&lt;circle cx="34" cy="80" r="24" fill="#d8fff2"/&gt;&lt;circle cx="86" cy="80" r="24" fill="#7defd1"/&gt;&lt;g fill="#3b2415"&gt;&lt;rect x="48" y="40" width="11" height="8" rx="2" transform="rotate(20 53 44)"/&gt;&lt;rect x="68" y="56" width="11" height="8" rx="2" transform="rotate(-15 73 60)"/&gt;&lt;rect x="54" y="68" width="10" height="8" rx="2" transform="rotate(8 59 72)"/&gt;&lt;rect x="30" y="78" width="10" height="7" rx="2" transform="rotate(-22 35 81)"/&gt;&lt;/g&gt;&lt;/svg&gt;
+        &lt;/div&gt;
+        &lt;div class="cardbody"&gt;
+          &lt;h3&gt;Mint Chip Avalanche&lt;/h3&gt;
+          &lt;p&gt;Cold brewed peppermint infusions with shards of sixty two percent dark chocolate bark.&lt;/p&gt;
+          &lt;div class="tags"&gt;&lt;span class="tag"&gt;Cooling&lt;/span&gt;&lt;span class="tag"&gt;Nut free&lt;/span&gt;&lt;/div&gt;
+          &lt;div class="meta"&gt;&lt;span class="price"&gt;$4.95&lt;small&gt;USD - single scoop&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;
+          &lt;button class="btn btnprimary add" type="button" data-add="mint"&gt;Add to cart&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/article&gt;
+
+      &lt;article class="card" data-id="caramel" data-name="Salted Caramel Core" data-price="5.25"&gt;
+        &lt;div class="art artcaramel"&gt;
+          &lt;span class="badge"&gt;New this week&lt;/span&gt;
+          &lt;svg viewBox="0 0 120 170" aria-hidden="true" focusable="false"&gt;&lt;path d="M24 92h72l-36 74z" fill="#d99a4e"/&gt;&lt;g stroke="#a9692c" stroke-width="3" opacity=".7"&gt;&lt;path d="M34 110h52M44 130h32"/&gt;&lt;path d="M40 96l20 68M80 96l-20 68"/&gt;&lt;/g&gt;&lt;circle cx="60" cy="52" r="34" fill="#f7b955"/&gt;&lt;circle cx="34" cy="80" r="24" fill="#ffe6bf"/&gt;&lt;circle cx="86" cy="80" r="24" fill="#dd8f22"/&gt;&lt;path d="M60 40c-12 12-12 26 0 34 12-8 12-22 0-34z" fill="#b96a12" opacity=".85"/&gt;&lt;g fill="#fff" opacity=".9"&gt;&lt;circle cx="44" cy="36" r="2.2"/&gt;&lt;circle cx="76" cy="44" r="2.2"/&gt;&lt;circle cx="60" cy="86" r="2.2"/&gt;&lt;circle cx="28" cy="70" r="2"/&gt;&lt;circle cx="92" cy="72" r="2"/&gt;&lt;/g&gt;&lt;/svg&gt;
+        &lt;/div&gt;
+        &lt;div class="cardbody"&gt;
+          &lt;h3&gt;Salted Caramel Core&lt;/h3&gt;
+          &lt;p&gt;Slow cooked bourbon caramel with a molten heart and a flaky sea salt finish.&lt;/p&gt;
+          &lt;div class="tags"&gt;&lt;span class="tag"&gt;New&lt;/span&gt;&lt;span class="tag"&gt;Sweet and salty&lt;/span&gt;&lt;/div&gt;
+          &lt;div class="meta"&gt;&lt;span class="price"&gt;$5.25&lt;small&gt;USD - single scoop&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;
+          &lt;button class="btn btnprimary add" type="button" data-add="caramel"&gt;Add to cart&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/article&gt;
+
+      &lt;article class="card" data-id="pistachio" data-name="Pistachio Royale" data-price="5.50"&gt;
+        &lt;div class="art artpistachio"&gt;
+          &lt;span class="badge"&gt;Small batch&lt;/span&gt;
+          &lt;svg viewBox="0 0 120 170" aria-hidden="true" focusable="false"&gt;&lt;path d="M24 92h72l-36 74z" fill="#d99a4e"/&gt;&lt;g stroke="#a9692c" stroke-width="3" opacity=".7"&gt;&lt;path d="M34 110h52M44 130h32"/&gt;&lt;path d="M40 96l20 68M80 96l-20 68"/&gt;&lt;/g&gt;&lt;circle cx="60" cy="52" r="34" fill="#b7e88a"/&gt;&lt;circle cx="34" cy="80" r="24" fill="#eaffd6"/&gt;&lt;circle cx="86" cy="80" r="24" fill="#8fd66e"/&gt;&lt;g fill="#5f8a3a"&gt;&lt;ellipse cx="50" cy="42" rx="6" ry="4" transform="rotate(-20 50 42)"/&gt;&lt;ellipse cx="72" cy="54" rx="6" ry="4" transform="rotate(15 72 54)"/&gt;&lt;ellipse cx="58" cy="72" rx="6" ry="4" transform="rotate(-8 58 72)"/&gt;&lt;/g&gt;&lt;/svg&gt;
+        &lt;/div&gt;
+        &lt;div class="cardbody"&gt;
+          &lt;h3&gt;Pistachio Royale&lt;/h3&gt;
+          &lt;p&gt;Sicilian Bronte pistachios stone ground in house for a deeply savory, nutty scoop.&lt;/p&gt;
+          &lt;div class="tags"&gt;&lt;span class="tag"&gt;Premium&lt;/span&gt;&lt;span class="tag"&gt;Contains nuts&lt;/span&gt;&lt;/div&gt;
+          &lt;div class="meta"&gt;&lt;span class="price"&gt;$5.50&lt;small&gt;USD - single scoop&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;
+          &lt;button class="btn btnprimary add" type="button" data-add="pistachio"&gt;Add to cart&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/article&gt;
+
+      &lt;article class="card" data-id="mango" data-name="Mango Sorbet" data-price="4.25"&gt;
+        &lt;div class="art artmango"&gt;
+          &lt;span class="badge"&gt;Dairy free&lt;/span&gt;
+          &lt;svg viewBox="0 0 120 170" aria-hidden="true" focusable="false"&gt;&lt;path d="M24 92h72l-36 74z" fill="#d99a4e"/&gt;&lt;g stroke="#a9692c" stroke-width="3" opacity=".7"&gt;&lt;path d="M34 110h52M44 130h32"/&gt;&lt;path d="M40 96l20 68M80 96l-20 68"/&gt;&lt;/g&gt;&lt;circle cx="60" cy="52" r="34" fill="#ffc25c"/&gt;&lt;circle cx="34" cy="80" r="24" fill="#fff0c2"/&gt;&lt;circle cx="86" cy="80" r="24" fill="#ff9b21"/&gt;&lt;path d="M46 44c10-8 22-8 30 2" stroke="#fff" stroke-width="5" fill="none" opacity=".6" stroke-linecap="round"/&gt;&lt;/svg&gt;
+        &lt;/div&gt;
+        &lt;div class="cardbody"&gt;
+          &lt;h3&gt;Mango Sorbet&lt;/h3&gt;
+          &lt;p&gt;Ataulfo mango and lime zest churned with no dairy at all. Bright, silky and refreshing.&lt;/p&gt;
+          &lt;div class="tags"&gt;&lt;span class="tag"&gt;Vegan&lt;/span&gt;&lt;span class="tag"&gt;Gluten free&lt;/span&gt;&lt;/div&gt;
+          &lt;div class="meta"&gt;&lt;span class="price"&gt;$4.25&lt;small&gt;USD - single scoop&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;
+          &lt;button class="btn btnprimary add" type="button" data-add="mango"&gt;Add to cart&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/article&gt;
+
+      &lt;article class="card" data-id="blue" data-name="Blueberry Cheesecake" data-price="5.35"&gt;
+        &lt;div class="art artblue"&gt;
+          &lt;span class="badge"&gt;Indulgent&lt;/span&gt;
+          &lt;svg viewBox="0 0 120 170" aria-hidden="true" focusable="false"&gt;&lt;path d="M24 92h72l-36 74z" fill="#d99a4e"/&gt;&lt;g stroke="#a9692c" stroke-width="3" opacity=".7"&gt;&lt;path d="M34 110h52M44 130h32"/&gt;&lt;path d="M40 96l20 68M80 96l-20 68"/&gt;&lt;/g&gt;&lt;circle cx="60" cy="52" r="34" fill="#9bbcff"/&gt;&lt;circle cx="34" cy="80" r="24" fill="#dce9ff"/&gt;&lt;circle cx="86" cy="80" r="24" fill="#fff6df"/&gt;&lt;g fill="#4053b8"&gt;&lt;circle cx="52" cy="42" r="5"/&gt;&lt;circle cx="70" cy="58" r="4.5"/&gt;&lt;circle cx="58" cy="70" r="4"/&gt;&lt;/g&gt;&lt;g fill="#d9b169"&gt;&lt;rect x="42" y="86" width="36" height="7" rx="3"/&gt;&lt;/g&gt;&lt;/svg&gt;
+        &lt;/div&gt;
+        &lt;div class="cardbody"&gt;
+          &lt;h3&gt;Blueberry Cheesecake&lt;/h3&gt;
+          &lt;p&gt;Tangy cheesecake whipped into cream with graham crumble and wild blueberry compote.&lt;/p&gt;
+          &lt;div class="tags"&gt;&lt;span class="tag"&gt;Dessert&lt;/span&gt;&lt;span class="tag"&gt;Contains gluten&lt;/span&gt;&lt;/div&gt;
+          &lt;div class="meta"&gt;&lt;span class="price"&gt;$5.35&lt;small&gt;USD - single scoop&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;
+          &lt;button class="btn btnprimary add" type="button" data-add="blue"&gt;Add to cart&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/article&gt;
+
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- ============ STORY ============ --&gt;
+&lt;section id="story" class="story" aria-labelledby="storyTitle"&gt;
+  &lt;div class="wrap storygrid"&gt;
+    &lt;div class="storypanel"&gt;
+      &lt;span class="kicker" style="color:#ffd98a"&gt;Our Story&lt;/span&gt;
+      &lt;h2 id="storyTitle"&gt;Two tubs, one bicycle and a very stubborn idea&lt;/h2&gt;
+      &lt;p&gt;SCOOP started in 2016 when two line cooks borrowed a chest freezer, a hand crank churn and a neighbor's garage. The idea was simple: ice cream should taste like the fruit that morning, not like a warehouse.&lt;/p&gt;
+      &lt;p&gt;A decade later we still churn in twelve gallon batches, still buy cream from a single dairy fourteen miles away, and still write tomorrow's flavor board on the sidewalk chalkboard by hand.&lt;/p&gt;
+      &lt;div class="stats"&gt;
+        &lt;div class="stat"&gt;&lt;b&gt;12 gal&lt;/b&gt;&lt;span&gt;Per batch&lt;/span&gt;&lt;/div&gt;
+        &lt;div class="stat"&gt;&lt;b&gt;14 mi&lt;/b&gt;&lt;span&gt;To our dairy&lt;/span&gt;&lt;/div&gt;
+        &lt;div class="stat"&gt;&lt;b&gt;18&lt;/b&gt;&lt;span&gt;Flavors on tap&lt;/span&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="storyart"&gt;
+      &lt;svg viewBox="0 0 320 260" role="img" aria-label="Illustration of the pink SCOOP scoop shop storefront"&gt;
+        &lt;rect x="20" y="120" width="280" height="130" rx="10" fill="#fff"/&gt;
+        &lt;rect x="20" y="120" width="280" height="18" fill="#ff5d8f"/&gt;
+        &lt;path d="M8 120h304l-16-34H24z" fill="#7b3ff2"/&gt;
+        &lt;g fill="#ffd9e6"&gt;&lt;path d="M40 86h30l-6 34H46z"/&gt;&lt;path d="M104 86h30l-6 34h-18z"/&gt;&lt;path d="M168 86h30l-6 34h-18z"/&gt;&lt;path d="M232 86h30l-6 34h-18z"/&gt;&lt;/g&gt;
+        &lt;rect x="46" y="156" width="86" height="62" rx="6" fill="#dffaf2" stroke="#2fd6b5" stroke-width="3"/&gt;
+        &lt;rect x="188" y="156" width="86" height="62" rx="6" fill="#fff0d4" stroke="#ffb020" stroke-width="3"/&gt;
+        &lt;rect x="140" y="170" width="40" height="80" rx="4" fill="#ff8fb3"/&gt;
+        &lt;circle cx="160" cy="24" r="16" fill="#ff5d8f"/&gt;
+        &lt;path d="M144 26h32l-16 30z" fill="#d99a4e"/&gt;
+        &lt;g stroke="#a9692c" stroke-width="2"&gt;&lt;path d="M150 34h20M154 42h12"/&gt;&lt;/g&gt;
+        &lt;text x="160" y="150" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="20" font-weight="bold" fill="#2a1c2e" letter-spacing="4"&gt;SCOOP&lt;/text&gt;
+      &lt;/svg&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- ============ VISIT AND CONTACT ============ --&gt;
+&lt;section id="visit" aria-labelledby="visitTitle"&gt;
+  &lt;div class="wrap"&gt;
+    &lt;div class="sectionhead"&gt;
+      &lt;span class="kicker"&gt;Visit and Contact&lt;/span&gt;
+      &lt;h2 id="visitTitle"&gt;Find the little pink shop&lt;/h2&gt;
+      &lt;p class="lede"&gt;Walk ins, curb side pickup and free tastings for the first ten customers each morning.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="visitgrid"&gt;
+      &lt;div class="panel"&gt;
+        &lt;div class="map"&gt;
+          &lt;svg viewBox="0 0 480 220" role="img" aria-label="Stylised map showing the SCOOP shop at Harbor Lane and Fourth"&gt;
+            &lt;rect width="480" height="220" fill="#e8f6ff"/&gt;
+            &lt;path d="M0 150h480v70H0z" fill="#cdeaf7"/&gt;
+            &lt;g stroke="#ffffff" stroke-width="14"&gt;&lt;path d="M-10 70h500M120 -10v240M330 -10v240"/&gt;&lt;/g&gt;
+            &lt;g stroke="#ffd9e6" stroke-width="6" stroke-dasharray="12 10"&gt;&lt;path d="M-10 118h500"/&gt;&lt;/g&gt;
+            &lt;path d="M228 88a16 16 0 0 1 16 16c0 12-16 26-16 26s-16-14-16-26a16 16 0 0 1 16-16z" fill="#e33d73"/&gt;
+            &lt;circle cx="228" cy="104" r="6" fill="#fff"/&gt;
+            &lt;rect x="252" y="86" width="132" height="34" rx="8" fill="#fff" stroke="#ff5d8f" stroke-width="2"/&gt;
+            &lt;text x="264" y="108" font-family="Trebuchet MS, sans-serif" font-size="15" font-weight="bold" fill="#2a1c2e"&gt;SCOOP shop&lt;/text&gt;
+            &lt;text x="16" y="200" font-family="Trebuchet MS, sans-serif" font-size="12" fill="#5c4a61"&gt;Harbor Lane and 4th - Little Harbor&lt;/text&gt;
+          &lt;/svg&gt;
+        &lt;/div&gt;
+        &lt;ul class="infolist" style="margin-top:1.25rem"&gt;
+          &lt;li&gt;
+            &lt;span class="ico" aria-hidden="true"&gt;&lt;svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e33d73" stroke-width="2"&gt;&lt;path d="M12 21s-7-6.3-7-11a7 7 0 1 1 14 0c0 4.7-7 11-7 11z"/&gt;&lt;circle cx="12" cy="10" r="2.5"/&gt;&lt;/svg&gt;&lt;/span&gt;
+            &lt;span&gt;&lt;b&gt;Address&lt;/b&gt;114 Harbor Lane, Little Harbor, CA 93210&lt;/span&gt;
+          &lt;/li&gt;
+          &lt;li&gt;
+            &lt;span class="ico" aria-hidden="true"&gt;&lt;svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e33d73" stroke-width="2"&gt;&lt;path d="M4 5h16v14H4z"/&gt;&lt;path d="m4 7 8 6 8-6"/&gt;&lt;/svg&gt;&lt;/span&gt;
+            &lt;span&gt;&lt;b&gt;Email&lt;/b&gt;hello@scoop-cream.example&lt;/span&gt;
+          &lt;/li&gt;
+          &lt;li&gt;
+            &lt;span class="ico" aria-hidden="true"&gt;&lt;svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e33d73" stroke-width="2"&gt;&lt;path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a15 15 0 0 1-15-15z"/&gt;&lt;/svg&gt;&lt;/span&gt;
+            &lt;span&gt;&lt;b&gt;Phone&lt;/b&gt;(555) 014-7788&lt;/span&gt;
+          &lt;/li&gt;
+          &lt;li&gt;
+            &lt;span class="ico" aria-hidden="true"&gt;&lt;svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e33d73" stroke-width="2"&gt;&lt;circle cx="12" cy="12" r="8"/&gt;&lt;path d="M12 8v4l3 2"/&gt;&lt;/svg&gt;&lt;/span&gt;
+            &lt;span&gt;
+              &lt;b&gt;Opening hours&lt;/b&gt;
+              &lt;span class="hours"&gt;&lt;span&gt;Monday to Thursday&lt;/span&gt;&lt;span&gt;12:00 pm to 9:00 pm&lt;/span&gt;&lt;/span&gt;
+              &lt;span class="hours today"&gt;&lt;span&gt;Friday to Sunday&lt;/span&gt;&lt;span&gt;11:00 am to 11:00 pm&lt;/span&gt;&lt;/span&gt;
+            &lt;/span&gt;
+          &lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+
+      &lt;div class="panel" id="contact"&gt;
+        &lt;h3&gt;Say hello (demo form)&lt;/h3&gt;
+        &lt;p class="lede" style="font-size:.95rem"&gt;Parties, catering tubs or a flavor request - drop us a note.&lt;/p&gt;
+        &lt;form id="contactForm" novalidate&gt;
+          &lt;label for="cname"&gt;Name&lt;/label&gt;
+          &lt;input id="cname" name="name" type="text" autocomplete="name" placeholder="Ada Lovelace" required&gt;
+          &lt;label for="cemail"&gt;Email&lt;/label&gt;
+          &lt;input id="cemail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required&gt;
+          &lt;label for="ctopic"&gt;Topic&lt;/label&gt;
+          &lt;select id="ctopic" name="topic"&gt;
+            &lt;option&gt;General question&lt;/option&gt;
+            &lt;option&gt;Catering and events&lt;/option&gt;
+            &lt;option&gt;Flavor suggestion&lt;/option&gt;
+            &lt;option&gt;Press&lt;/option&gt;
+          &lt;/select&gt;
+          &lt;label for="cmsg"&gt;Message&lt;/label&gt;
+          &lt;textarea id="cmsg" name="message" rows="4" placeholder="Tell us what you are dreaming about" required&gt;&lt;/textarea&gt;
+          &lt;button class="btn btnprimary" type="submit"&gt;Send message&lt;/button&gt;
+          &lt;p class="formnote" style="margin-top:.9rem"&gt;&lt;strong&gt;Demo only:&lt;/strong&gt; this form does not send anything. It is a static front end example with no backend, tracking or data storage.&lt;/p&gt;
+        &lt;/form&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+&lt;/main&gt;
+
+&lt;footer class="site"&gt;
+  &lt;div class="wrap"&gt;
+    &lt;div class="footgrid"&gt;
+      &lt;div&gt;
+        &lt;a class="brand" href="#top" style="color:#fff"&gt;
+          &lt;span class="mark" aria-hidden="true"&gt;
+            &lt;svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"&gt;&lt;path d="M5 8a7 7 0 0 1 14 0z" fill="#fff"/&gt;&lt;path d="M6.5 9h11l-5.5 12z" fill="#fff" opacity=".85"/&gt;&lt;circle cx="12" cy="3.2" r="1.6" fill="#fff"/&gt;&lt;/svg&gt;
+          &lt;/span&gt;
+          &lt;span class="wordmark"&gt;Scoop&lt;small style="color:rgba(255,255,255,.6)"&gt;Ice Cream Co.&lt;/small&gt;&lt;/span&gt;
+        &lt;/a&gt;
+        &lt;p style="margin-top:1rem;max-width:38ch;color:rgba(255,255,255,.75);font-size:.92rem"&gt;Small batch artisanal ice cream, churned every morning at 114 Harbor Lane, Little Harbor.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;h4&gt;Explore&lt;/h4&gt;
+        &lt;ul&gt;
+          &lt;li&gt;&lt;a href="#flavors"&gt;Flavor board&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="#story"&gt;Our story&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="#visit"&gt;Visit us&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="#contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;h4&gt;Good to know&lt;/h4&gt;
+        &lt;ul&gt;
+          &lt;li&gt;All prices in USD&lt;/li&gt;
+          &lt;li&gt;Free delivery over $25&lt;/li&gt;
+          &lt;li&gt;Nut alerts on every tub&lt;/li&gt;
+          &lt;li&gt;Vegan sorbets daily&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="footbottom"&gt;
+      &lt;span&gt;(c) &lt;span id="year"&gt;2026&lt;/span&gt; SCOOP Ice Cream Co. All rights reserved.&lt;/span&gt;
+      &lt;span class="demoflag"&gt;Demo storefront - checkout is nonfunctional&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/footer&gt;
+
+&lt;!-- ============ CART DRAWER ============ --&gt;
+&lt;div class="scrim" id="scrim" hidden&gt;&lt;/div&gt;
+
+&lt;aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden&gt;
+  &lt;div class="drawerhead"&gt;
+    &lt;h2 id="cartTitle"&gt;Your scoop box&lt;/h2&gt;
+    &lt;button class="iconbtn" id="cartClose" type="button" aria-label="Close cart"&gt;x&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="drawerbody"&gt;
+    &lt;div class="empty" id="cartEmpty"&gt;
+      &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;&lt;circle cx="60" cy="46" r="28" fill="#ffd9e6"/&gt;&lt;path d="M36 62h48l-24 46z" fill="#ffe08a"/&gt;&lt;path d="M46 74h28M52 88h16" stroke="#d99a4e" stroke-width="3"/&gt;&lt;/svg&gt;
+      &lt;p&gt;&lt;strong&gt;Your box is empty.&lt;/strong&gt;&lt;/p&gt;
+      &lt;p style="font-size:.9rem"&gt;Pick a flavor from the board and it will appear here with a live subtotal in USD.&lt;/p&gt;
+      &lt;button class="btn btnsoft" type="button" id="emptyShopBtn"&gt;Browse flavors&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div id="cartLines"&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="drawerfoot"&gt;
+    &lt;div class="sumrow"&gt;&lt;span&gt;Items&lt;/span&gt;&lt;span id="sumItems"&gt;0&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="sumrow"&gt;&lt;span&gt;Delivery&lt;/span&gt;&lt;span id="sumDelivery"&gt;$0.00&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="sumrow total"&gt;&lt;span&gt;Subtotal (USD)&lt;/span&gt;&lt;span id="sumTotal"&gt;$0.00&lt;/span&gt;&lt;/div&gt;
+    &lt;button class="btn btnprimary" id="checkoutBtn" type="button"&gt;Checkout - demo only, nonfunctional&lt;/button&gt;
+    &lt;p class="fineprint"&gt;This is a demo storefront. Checkout is illustrative only and does not process payments, place orders or collect data.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/aside&gt;
+
+&lt;div class="toast" id="toast" role="status" aria-live="polite"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+(function(){
+  "use strict";
+
+  var q = function(sel){ return document.querySelector(sel); };
+
+  function usd(n){
+    var s = n.toFixed(2);
+    var parts = s.split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return "$" + parts.join(".");
+  }
+
+  q("#year").textContent = String(new Date().getFullYear());
+
+  /* ---------- accessible mobile navigation ---------- */
+  var burger = q("#burger");
+  var navlinks = q("#navlinks");
+  function setNav(open){
+    navlinks.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  burger.addEventListener("click", function(){
+    setNav(!navlinks.classList.contains("open"));
+  });
+  navlinks.addEventListener("click", function(e){
+    if(e.target.tagName === "A"){ setNav(false); }
+  });
+
+  /* ---------- cart state ---------- */
+  var cart = {};
+  var cartBtn = q("#cartBtn");
+  var drawer = q("#cartDrawer");
+  var scrim = q("#scrim");
+  var lines = q("#cartLines");
+  var emptyBox = q("#cartEmpty");
+  var countEl = q("#cartCount");
+  var srLabel = q("#cartSrLabel");
+  var lastFocus = null;
+
+  var swatches = {
+    vanilla:"linear-gradient(140deg,#ffe08a,#ffd166)",
+    choco:"linear-gradient(140deg,#8a5a3b,#5b3620)",
+    berry:"linear-gradient(140deg,#ff7aa8,#f2477e)",
+    mint:"linear-gradient(140deg,#7defd1,#25c6a5)",
+    caramel:"linear-gradient(140deg,#f7b955,#dd8f22)",
+    pistachio:"linear-gradient(140deg,#b7e88a,#7cc45a)",
+    mango:"linear-gradient(140deg,#ffc25c,#ff9b21)",
+    blue:"linear-gradient(140deg,#9bbcff,#5f86f5)"
+  };
+
+  function totals(){
+    var items = 0;
+    var sub = 0;
+    for(var id in cart){
+      items = items + cart[id].qty;
+      sub = sub + cart[id].qty * cart[id].price;
+    }
+    return { items:items, sub:Math.round(sub * 100) / 100 };
+  }
+
+  function render(){
+    var t = totals();
+    countEl.textContent = String(t.items);
+    srLabel.textContent = (t.items === 1 ? "item" : "items") + " in your cart";
+    q("#sumItems").textContent = String(t.items);
+    var freeShip = (t.sub === 0) || (t.sub &gt; 24.99);
+    q("#sumDelivery").textContent = freeShip ? usd(0) : usd(4.95);
+    q("#sumTotal").textContent = usd(t.sub);
+
+    var ids = Object.keys(cart);
+    emptyBox.hidden = (ids.length &gt; 0);
+    lines.hidden = (ids.length === 0);
+    lines.innerHTML = "";
+
+    ids.forEach(function(id){
+      var it = cart[id];
+      var row = document.createElement("div");
+      row.className = "lineitem";
+      var sw = swatches[id] || swatches.vanilla;
+      row.innerHTML =
+        '&lt;span class="thumb" style="background:' + sw + '" aria-hidden="true"&gt;' + it.id.slice(0,2).toUpperCase() + '&lt;/span&gt;' +
+        '&lt;div&gt;' +
+          '&lt;h3&gt;' + it.name + '&lt;/h3&gt;' +
+          '&lt;div class="linerow"&gt;' +
+            '&lt;span class="qty"&gt;' +
+              '&lt;button type="button" data-dec="' + it.id + '" aria-label="Decrease quantity of ' + it.name + '"&gt;-&lt;/button&gt;' +
+              '&lt;span aria-label="Quantity for ' + it.name + '"&gt;' + it.qty + '&lt;/span&gt;' +
+              '&lt;button type="button" data-inc="' + it.id + '" aria-label="Increase quantity of ' + it.name + '"&gt;+&lt;/button&gt;' +
+            '&lt;/span&gt;' +
+            '&lt;span class="lineprice"&gt;' + usd(it.qty * it.price) + '&lt;/span&gt;' +
+          '&lt;/div&gt;' +
+          '&lt;div class="linerow"&gt;' +
+            '&lt;button class="remove" type="button" data-rm="' + it.id + '"&gt;Remove&lt;/button&gt;' +
+            '&lt;span style="font-size:.75rem;color:#5c4a61"&gt;' + usd(it.price) + ' each&lt;/span&gt;' +
+          '&lt;/div&gt;' +
+        '&lt;/div&gt;';
+      lines.appendChild(row);
+    });
+  }
+
+  function add(id){
+    var card = document.querySelector('.card[data-id="' + id + '"]');
+    if(!card){ return; }
+    if(cart[id]){
+      cart[id].qty = cart[id].qty + 1;
+    }else{
+      cart[id] = {
+        id:id,
+        name:card.getAttribute("data-name"),
+        price:parseFloat(card.getAttribute("data-price")),
+        qty:1
+      };
+    }
+    render();
+    toast(card.getAttribute("data-name") + " added to your box");
+  }
+
+  function change(id, delta){
+    if(!cart[id]){ return; }
+    cart[id].qty = cart[id].qty + delta;
+    if(cart[id].qty === 0){ delete cart[id]; }
+    render();
+  }
+
+  function removeItem(id){
+    if(!cart[id]){ return; }
+    var name = cart[id].name;
+    delete cart[id];
+    render();
+    toast(name + " removed");
+  }
+
+  document.addEventListener("click", function(e){
+    var t = e.target.closest("[data-add],[data-inc],[data-dec],[data-rm]");
+    if(!t){ return; }
+    if(t.hasAttribute("data-add")){ add(t.getAttribute("data-add")); }
+    if(t.hasAttribute("data-inc")){ change(t.getAttribute("data-inc"), 1); }
+    if(t.hasAttribute("data-dec")){ change(t.getAttribute("data-dec"), -1); }
+    if(t.hasAttribute("data-rm")){ removeItem(t.getAttribute("data-rm")); }
+  });
+
+  /* ---------- cart drawer open and close ---------- */
+  function openCart(){
+    lastFocus = document.activeElement;
+    drawer.hidden = false;
+    scrim.hidden = false;
+    window.requestAnimationFrame(function(){
+      drawer.classList.add("open");
+      scrim.classList.add("open");
+    });
+    document.body.classList.add("noscroll");
+    cartBtn.setAttribute("aria-expanded", "true");
+    q("#cartClose").focus();
+  }
+
+  function closeCart(){
+    drawer.classList.remove("open");
+    scrim.classList.remove("open");
+    document.body.classList.remove("noscroll");
+    cartBtn.setAttribute("aria-expanded", "false");
+    window.setTimeout(function(){
+      drawer.hidden = true;
+      scrim.hidden = true;
+    }, 300);
+    if(lastFocus){
+      if(typeof lastFocus.focus === "function"){ lastFocus.focus(); }
+    }
+  }
+
+  cartBtn.addEventListener("click", function(){
+    if(drawer.classList.contains("open")){ closeCart(); } else { openCart(); }
+  });
+  q("#cartClose").addEventListener("click", closeCart);
+  scrim.addEventListener("click", closeCart);
+  q("#emptyShopBtn").addEventListener("click", function(){
+    closeCart();
+    document.getElementById("flavors").scrollIntoView({behavior:"smooth"});
+  });
+
+  /* ---------- keyboard: escape closes overlays ---------- */
+  document.addEventListener("keydown", function(e){
+    if(e.key !== "Escape"){ return; }
+    if(navlinks.classList.contains("open")){ setNav(false); }
+    if(drawer.classList.contains("open")){ closeCart(); }
+  });
+
+  /* ---------- simple focus trap inside the drawer ---------- */
+  drawer.addEventListener("keydown", function(e){
+    if(e.key !== "Tab"){ return; }
+    var nodes = drawer.querySelectorAll("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])");
+    var list = Array.prototype.filter.call(nodes, function(el){ return el.offsetParent !== null; });
+    if(!list.length){ return; }
+    var first = list[0];
+    var last = list[list.length - 1];
+    if(e.shiftKey){
+      if(document.activeElement === first){ e.preventDefault(); last.focus(); }
+    }else{
+      if(document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* ---------- demo checkout (clearly nonfunctional) ---------- */
+  q("#checkoutBtn").addEventListener("click", function(){
+    var t = totals();
+    if(t.items === 0){
+      toast("Your box is empty - add a scoop first");
+      return;
+    }
+    toast("Demo checkout only: no payment is processed. Subtotal " + usd(t.sub) + " USD.");
+  });
+
+  /* ---------- demo contact form ---------- */
+  q("#contactForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    toast("Thanks! Demo form only - nothing was sent.");
+    this.reset();
+  });
+
+  /* ---------- toast ---------- */
+  var toastEl = q("#toast");
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function(){ toastEl.classList.remove("show"); }, 2600);
+  }
+
+  render();
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
